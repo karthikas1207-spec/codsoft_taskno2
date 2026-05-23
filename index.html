@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Tic-Tac-Toe Game Using Minimax Algorithm - Play against an unbeatable AI opponent">
+  <title>AI Tic-Tac-Toe Game Using Minimax Algorithm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main application wrapper -->
+  <div class="app">
+    <header class="header">
+      <h1 class="title">AI Tic-Tac-Toe</h1>
+      <p class="subtitle">Minimax Algorithm · Unbeatable AI</p>
+    </header>
+
+    <main class="game-container">
+      <!-- Controls: theme, difficulty, sound -->
+      <div class="controls">
+        <div class="control-group">
+          <label for="difficulty" class="control-label">Difficulty</label>
+          <select id="difficulty" class="select" aria-label="Select difficulty level">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="impossible" selected>Impossible</option>
+          </select>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" id="sound-toggle" class="icon-btn" aria-label="Toggle sound effects" title="Toggle sound">
+          <span class="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+
+      <!-- Score board -->
+      <div class="scoreboard" aria-label="Game scores">
+        <div class="score-card score-player">
+          <span class="score-label">You (X)</span>
+          <span id="score-player" class="score-value">0</span>
+        </div>
+        <div class="score-card score-draw">
+          <span class="score-label">Draws</span>
+          <span id="score-draw" class="score-value">0</span>
+        </div>
+        <div class="score-card score-ai">
+          <span class="score-label">AI (O)</span>
+          <span id="score-ai" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- Turn indicator and status message -->
+      <div class="status-area">
+        <div id="turn-indicator" class="turn-indicator turn-player" aria-hidden="true">
+          <span class="turn-symbol">X</span>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Your turn — place an X</p>
+      </div>
+
+      <!-- 3x3 game board: cells use data-index 0-8 (row*3 + col) -->
+      <div id="board" class="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <div class="cell" role="gridcell" data-index="0" tabindex="0" aria-label="Cell 1, empty"></div>
+        <div class="cell" role="gridcell" data-index="1" tabindex="0" aria-label="Cell 2, empty"></div>
+        <div class="cell" role="gridcell" data-index="2" tabindex="0" aria-label="Cell 3, empty"></div>
+        <div class="cell" role="gridcell" data-index="3" tabindex="0" aria-label="Cell 4, empty"></div>
+        <div class="cell" role="gridcell" data-index="4" tabindex="0" aria-label="Cell 5, empty"></div>
+        <div class="cell" role="gridcell" data-index="5" tabindex="0" aria-label="Cell 6, empty"></div>
+        <div class="cell" role="gridcell" data-index="6" tabindex="0" aria-label="Cell 7, empty"></div>
+        <div class="cell" role="gridcell" data-index="7" tabindex="0" aria-label="Cell 8, empty"></div>
+        <div class="cell" role="gridcell" data-index="8" tabindex="0" aria-label="Cell 9, empty"></div>
+      </div>
+
+      <button type="button" id="restart-btn" class="restart-btn">
+        <span class="btn-text">New Game</span>
+      </button>
+    </main>
+
+    <footer class="footer">
+      <p>You play as <strong>X</strong> and move first. The AI uses <strong>Minimax</strong> on Impossible mode and never loses.</p>
+      <p class="footer-hint">Click a cell or press Enter when focused. Use difficulty to practice easier opponents.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
